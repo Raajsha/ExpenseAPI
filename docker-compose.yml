@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: secure-expense-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: expense_admin
+      POSTGRES_PASSWORD: expense_password
+      POSTGRES_DB: secure_expense_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - expense_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expense_admin -d secure_expense_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  expense_data:
