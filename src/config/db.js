@@ -29,7 +29,7 @@ export const connectDatabase = async () => {
         const result = await client.query('SELECT NOW()');
 
         console.log('PostgreSQL connected successfully.');
-        console.log('Database time:', result.rows[0].now);
+        // console.log('Database time:', result.rows[0].now);
 
     } catch (error) {
         console.error('PostgreSQL connection failed:', error.message);
